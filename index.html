@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will You Be My Valentine? 💙</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+color:white;
+overflow:hidden;
+background:#020617;
+}
+
+/* Northern Lights Video Background */
+.bg-video{
+position:fixed;
+inset:0;
+z-index:0;
+overflow:hidden;
+}
+.bg-video video{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.9);
+}
+.bg-video::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.45);
+}
+
+.wrap{
+position:relative;
+z-index:2;
+min-height:100%;
+display:grid;
+place-items:center;
+padding:24px;
+}
+
+.card{
+width:min(760px,92vw);
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(14px);
+border-radius:28px;
+padding:26px 22px;
+text-align:center;
+box-shadow:0 18px 60px rgba(0,0,0,.5);
+}
+
+.intro-text{
+display:flex;
+flex-direction:column;
+gap:14px;
+font-size:clamp(16px,2.2vw,20px);
+line-height:1.7;
+}
+
+.intro-text span{
+opacity:0;
+transform:translateY(10px);
+animation:fadeLine 1.2s ease forwards;
+}
+
+@keyframes fadeLine{
+to{opacity:1;transform:none;}
+}
+
+button{
+border:0;
+border-radius:16px;
+padding:14px 22px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+margin:6px;
+}
+
+.yes{
+background:linear-gradient(135deg,#34d399,#22c55e);
+color:#062016;
+}
+
+.no{
+background:rgba(255,255,255,.2);
+color:white;
+position:absolute;
+}
+
+.buttons{
+margin-top:20px;
+position:relative;
+min-height:60px;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+display:none;
+place-items:center;
+background:rgba(0,0,0,.6);
+z-index:5;
+}
+
+.overlay.show{display:grid;}
+
+.modal{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(14px);
+border-radius:28px;
+padding:24px;
+max-width:600px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-video">
+<video autoplay muted loop playsinline>
+<source src="northern-lights.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="wrap">
+<div class="card">
+
+<div id="intro">
+<div id="introMessage" class="intro-text">
+<span>Ich will, dass du eines weißt: 💫</span>
+<span>Ich werde immer hart dafür arbeiten, dir jeden Wunsch zu erfüllen. 🤍</span>
+<span>Für dein Lächeln würde ich alles tun, wirklich alles. ✨</span>
+<span>Ich gehe in jede Bäckerei, bis ich deinen Lieblingskuchen gefunden habe. 🍰</span>
+<span>Ich lerne jedes Rezept, nur um für dich zu kochen und dich dabei glücklich zu sehen. 🍽️</span>
+<span>Ich bringe dir das Leuchten der Nordlichter, nur für dich. 🌌</span>
+<span>Und bei jeder Sternschnuppe wünsche ich mir zuerst dich. 🌠</span>
+<span>Denn dein Glück bedeutet mir mehr als alles andere. 💙</span>
+</div>
+
+<div class="buttons">
+<button class="yes" id="startBtn">Weiter 💌</button>
+</div>
+</div>
+
+<div id="questionArea" style="display:none;">
+<h1>Will you be my Valentine? 💘</h1>
+<div class="buttons">
+<button class="yes" id="yesBtn">Yes 💖</button>
+<button class="no" id="noBtn">No 🙃</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2>💖 YAYYYYY 💖</h2>
+<p>
+Du hast mir gerade die ganze Woche versüßt. ✨<br><br>
+Mach dich am <b>14. Februar um 19:00 Uhr</b> bereit —<br>
+wir gehen ins <b>beste Steakhouse der Stadt</b>. 🥩🍷<br><br>
+Ich werde dich wie eine Prinzessin behandeln. 👑💙
+</p>
+</div>
+</div>
+
+<audio id="bgMusic">
+<source src="i-wanna-touch-the-northern-lights.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.querySelectorAll("#introMessage span")
+.forEach((line,i)=>line.style.animationDelay=`${i*1.2}s`);
+
+const music=document.getElementById("bgMusic");
+music.volume=0.4;
+
+startBtn.onclick=async()=>{
+music.currentTime=0;
+await music.play();
+intro.style.display="none";
+questionArea.style.display="block";
+moveNo();
+};
+
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+noBtn.style.left=Math.random()*200+"px";
+noBtn.style.top=Math.random()*120+"px";
+}
+noBtn.onmouseenter=moveNo;
+
+yesBtn.onclick=()=>{
+overlay.classList.add("show");
+};
+</script>
+
+</body>
+</html>
